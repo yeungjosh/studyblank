@@ -301,18 +301,19 @@ cd studyblank
 
 ```gradle
 // Room Database
-implementation 'android.arch.persistence.room:runtime:1.0.0'
-annotationProcessor 'android.arch.persistence.room:compiler:1.0.0'
+implementation 'android.arch.persistence.room:runtime:1.1.1'
+annotationProcessor 'android.arch.persistence.room:compiler:1.1.1'
 
 // Firebase
-implementation 'com.google.firebase:firebase-auth:11.0.4'
+implementation 'com.google.firebase:firebase-auth:16.2.1'
+implementation 'com.google.android.gms:play-services-auth:16.0.1'
 
 // UI
-implementation 'com.android.support:recyclerview-v7:26.1.0'
-implementation 'com.android.support:cardview-v7:26.1.0'
+implementation 'com.android.support:recyclerview-v7:28.0.0'
+implementation 'com.android.support:cardview-v7:28.0.0'
 
 // JSON
-implementation 'com.google.code.gson:gson:2.8.2'
+implementation 'com.google.code.gson:gson:2.8.9'
 ```
 
 ## 🚧 Roadmap
