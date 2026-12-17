@@ -100,17 +100,18 @@ StudyBlank uses the **SuperMemo 2 algorithm**, a proven method for optimizing me
 You study a flashcard
         │
         ▼
-Rate your answer (0-5)
+Tap a rating button
         │
         ├─────────────┬─────────────┐
         ▼             ▼             ▼
-    Wrong (0-2)   Okay (3-4)    Perfect (5)
+  Again / Hard      Good          Easy
+   (0 or 1)         (3)           (5)
         │             │             │
         ▼             ▼             ▼
-   Review in      Review in     Review in
-   10 minutes     1-2 days      5+ days
-        │             │             │
-        └─────────────┴─────────────┘
+   Review in      Interval grows: 1 day, then 6 days,
+   10 minutes     then previous interval × ease factor
+        │                     │
+        └─────────────────────┘
                       │
                       ▼
             Algorithm adjusts:
@@ -121,14 +122,18 @@ Rate your answer (0-5)
 
 ### Rating Scale
 
-| Rating | Button | Meaning | Next Review |
-|--------|--------|---------|-------------|
-| 5 | **Easy** | Perfect recall | 5+ days |
-| 4 | **Good** | Correct after thought | 2-3 days |
-| 3 | **Good** | Correct with difficulty | 1-2 days |
-| 2 | **Hard** | Incorrect but familiar | 10 minutes |
-| 1 | **Hard** | Barely remembered | 10 minutes |
-| 0 | **Again** | Complete blackout | 1 minute |
+The study screen has four buttons, each mapped to an SM-2 quality score in `StudyActivity`. The algorithm itself (`SpacedRepetitionAlgorithm.updateProgress`) accepts any score from 0 to 5.
+
+| Button | Quality | Meaning | Next Review |
+|--------|---------|---------|-------------|
+| **Easy** | 5 | Perfect recall | Interval grows (see below) |
+| **Good** | 3 | Correct with difficulty | Interval grows (see below) |
+| **Hard** | 1 | Incorrect but some memory | 10 minutes (repetitions reset) |
+| **Again** | 0 | Complete blackout | 10 minutes (repetitions reset) |
+
+Scores 3-5 count as correct. The review interval then follows SM-2: **1 day** after the first correct answer, **6 days** after the second, and afterwards the previous interval multiplied by the card's ease factor (rounded to whole days). Scores 0-2 count as incorrect: repetitions and interval reset to 0 and the card is due again in 10 minutes. The ease factor is adjusted on every review and never drops below 1.3.
+
+The day counts printed on the buttons in the study screen (for example "Easy (5 days)") are static labels, not the computed interval.
 
 ### Why It Works
 
