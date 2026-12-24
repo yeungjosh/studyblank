@@ -186,6 +186,9 @@ studyblank/app/src/main/java/com/example/bao48/studyblank/
         └── colors.xml
 ```
 
+Unit tests live separately under `app/src/test/java/com/example/bao48/studyblank/`
+(`SpacedRepetitionAlgorithmTest.java`).
+
 ### Database Schema
 
 ```
@@ -301,6 +304,13 @@ cd studyblank
 # Run tests
 ./gradlew test
 ```
+
+`./gradlew test` runs the local JVM unit tests (JUnit 4) for the SM-2 logic in
+`SpacedRepetitionAlgorithm` and `StudyProgress`: interval scheduling, ease-factor
+floor, failed-review reset, input validation and accuracy/difficulty helpers. They
+need no device or emulator. Because `app/build.gradle` applies the Google Services
+plugin, Gradle still needs the Firebase `google-services.json` in `app/` (see
+Quick Start, step 2) before any task, including `test`, will run.
 
 ### Dependencies
 
