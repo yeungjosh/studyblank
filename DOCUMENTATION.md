@@ -30,8 +30,8 @@
 - **Authentication**: Firebase Auth
 - **UI**: Material Design with CardView/RecyclerView
 - **Architecture**: MVVM-inspired with AsyncTask
-- **Min SDK**: 15 (Android 4.0.3)
-- **Target SDK**: 26 (Android 8.0)
+- **Min SDK**: 16 (Android 4.1)
+- **Target SDK**: 28 (Android 9.0)
 
 ---
 
@@ -536,7 +536,7 @@ STUDY SESSION STARTS
 ### Prerequisites
 - Android Studio Arctic Fox or later
 - JDK 8 or higher
-- Android SDK (API 26)
+- Android SDK (API 28, the project's `compileSdkVersion`)
 - Firebase account (for authentication)
 
 ### Step 1: Clone the Repository
